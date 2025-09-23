@@ -32,5 +32,7 @@ public:
   void moveRight();
   char getDirection() const;
   void setDirection(char direction);
+
+  void update(float dt);
   void render(sf::RenderWindow &window) const;
 };
