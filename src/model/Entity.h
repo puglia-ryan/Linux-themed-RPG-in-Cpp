@@ -1,33 +1,36 @@
+#include <SFML/Graphics/RenderWindow.hpp>
 #include <string>
 class Entity {
-  private:
-    std::string path;
-    int hp, atk, maxHp;
-    double xPos, yPos, moveSpeed;
-    char direction;
-    long lastProjectileFired;
-    long prevHitTime;
-    long shootCoolDown;
-    const long hitCoolDown;
+private:
+  std::string path;
+  int hp, atk, maxHp;
+  float xPos, yPos, moveSpeed;
+  char direction;
+  long lastProjectileFired;
+  long prevHitTime;
+  long shootCoolDown;
+  const long hitCoolDown;
 
-  public:
-    Entity();
-    ~Entity();
-    int getHp();
-    int getMaxHp();
-    void setHp(int newHp);
-    void loseHp(int dmgAmount);
-    bool canTakeDmg();
-    int getAtk();
-    void setAtk();
-    double getXpos();
-    double getYpos();
-    double getMoveSpeed();
-    void setPos(double xPos, double yPos);
-    void moveUp();
-    void moveDown();
-    void moveLeft();
-    void moveRight();
-    char getDirection();
-    void setDirection(char direction);
+public:
+  Entity(int hp, int atk, float xPos, float yPos, float moveSpeed,
+         std::string path);
+  virtual ~Entity() = default;
+  int getHp() const;
+  int getMaxHp() const;
+  void setHp(int newHp);
+  void loseHp(int dmgAmount);
+  bool canTakeDmg();
+  int getAtk() const;
+  void setAtk(int newAtk);
+  float getXpos() const;
+  float getYpos() const;
+  float getMoveSpeed() const;
+  void setPos(float xPos, float yPos);
+  void moveUp();
+  void moveDown();
+  void moveLeft();
+  void moveRight();
+  char getDirection() const;
+  void setDirection(char direction);
+  void render(sf::RenderWindow &window) const;
 };
