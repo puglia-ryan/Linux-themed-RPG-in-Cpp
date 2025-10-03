@@ -5,7 +5,7 @@
 class Player : public Entity {
   public:
     explicit Player(float x, float y)
-      : Entity(100, 10, x, y, 200.f, "") {}
+      : Entity(100, 10, x, y, 5.f, "../../assets/idle1.png") {}
 
     void handleInput(float dt) {
       if (sf::Keyboard::isKeyPressed(sf::Keyboard::W) ||
