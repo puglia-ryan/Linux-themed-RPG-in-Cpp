@@ -1,9 +1,14 @@
 #include "Game.h"
+#include "model/Player.h"
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <SFML/Window/Event.hpp>
 #include <SFML/Window/WindowStyle.hpp>
+#include <memory>
 
-Game::Game() : window({800, 800}, "RPG Game") {}
+Game::Game() : window({800, 800}, "RPG Game") {
+  window.setFramerateLimit(60);
+  player = std::make_unique<Player>(400.f, 400.f);
+}
 Game::~Game() {}
 
 void Game::run() {
@@ -26,9 +31,13 @@ void Game::pollEvents() {
   }
 }
 
-void Game::update(float dt) {}
+void Game::update(float dt) {
+  player->handleInput(dt);
+  player->update(dt);
+}
 
 void Game::render() {
   window.clear();
+  player->render(window);
   window.display();
 }
