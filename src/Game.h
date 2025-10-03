@@ -1,6 +1,9 @@
 
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <SFML/System/Clock.hpp>
+#include <memory>
+
+class Player;
 
 class Game {
 public:
@@ -15,4 +18,5 @@ private:
 
   sf::RenderWindow window;
   sf::Clock clock;
+  std::unique_ptr<Player> player;
 };
